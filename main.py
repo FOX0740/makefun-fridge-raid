@@ -37,6 +37,12 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
+    # Read the file back and confirm it is exactly what was intended.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        back = f.read()
+    assert back == text, "read-back mismatch"
+    assert 1 <= len(back) <= 1000 and "2 eggs" in back and "28 g protein" in back
+    print(f"verified /output/entry.txt: {len(back)} chars, read-back matches")
 
 
 if __name__ == "__main__":
